@@ -1,0 +1,21 @@
+.footer {
+  background: var(--navy);
+  color: #c2cdd6;
+  padding: 26px 0;
+  font-size: 14px;
+}
+.footer > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.footer strong {
+  font: 17px var(--serif);
+  color: var(--gold);
+}
+@media (max-width: 580px) {
+  .footer > div {
+    flex-direction: column;
+  }
+}

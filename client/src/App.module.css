@@ -1,0 +1,97 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #102536;
+  color: white;
+  border-bottom: 3px solid #caab72;
+  padding: 48px 0 54px;
+}
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  inset: 0 0 0 auto;
+  width: max(63%, 730px);
+  background:
+    linear-gradient(90deg, #102536 0%, transparent 50%),
+    url(/art/rift.webp) center 69% / cover;
+}
+.kicker {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker::after {
+  content: '';
+  width: 64px;
+  height: 1px;
+  background: currentColor;
+}
+.hero h1 {
+  font-size: clamp(43px, 5vw, 70px);
+  letter-spacing: -0.035em;
+  margin: 10px 0 12px;
+}
+.hero p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #d2dfe7;
+}
+.catalog {
+  padding: 28px 0 10px;
+}
+.panel {
+  padding: 24px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.panel h2 {
+  margin: 0;
+}
+@media (max-width: 970px) {
+  .hero::before {
+    width: 100%;
+    background-position: 65% 69%;
+  }
+  .hero {
+    background: #102536;
+    padding: 39px 0;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #102536e8, #10253685 55%, transparent);
+    z-index: -1;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    padding: 36px 0;
+  }
+  .hero::after {
+    background: linear-gradient(90deg, #102536c9, #10253660);
+  }
+  .hero h1 {
+    font-size: clamp(31px, 9.6vw, 43px);
+  }
+  .hero p {
+    font-size: 14px;
+    color: #fff;
+    max-width: 260px;
+  }
+  .catalog {
+    padding: 22px 0 36px;
+  }
+  .panel {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,19 @@
+.header {
+  background: var(--navy);
+  color: white;
+  border-bottom: 1px solid #ffffff21;
+}
+.row,
+.brand {
+  display: flex;
+  align-items: center;
+}
+.row {
+  min-height: 76px;
+  justify-content: space-between;
+}
+.brand img {
+  display: block;
+  width: clamp(146px, 42vw, 270px);
+  height: auto;
+}

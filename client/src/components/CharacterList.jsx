@@ -4,7 +4,7 @@ import CharacterCounter from './CharacterCounter';
 import CharacterNavigation from './CharacterNavigation';
 import styles from './CharacterList.module.css';
 
-// Display and navigate between characters
+// Display all characters and navigate between them
 export default function CharacterList({ characters }) {
 
     const [index, setIndex] = useState(0);
@@ -14,7 +14,7 @@ export default function CharacterList({ characters }) {
         setIndex(0);
     }
 
-    // Display the next character
+    // Select the next character
     function next() {
         if (index === characters.length - 1) {
             setIndex(0);
@@ -23,7 +23,7 @@ export default function CharacterList({ characters }) {
         }
     }
 
-    // Display the previous character
+    // Select the previous character
     function previous() {
         if (index === 0) {
             setIndex(characters.length - 1);
@@ -50,7 +50,18 @@ export default function CharacterList({ characters }) {
                 total={characters.length}
             />
 
-            <CharacterCard character={characters[index]} />
+            <div className={styles.grid}>
+
+                {characters.map((character, i) => (
+                    <div
+                        key={character.id}
+                        className={i === index ? styles.selected : styles.normal}
+                    >
+                        <CharacterCard character={character} />
+                    </div>
+                ))}
+
+            </div>
 
         </div>
     );

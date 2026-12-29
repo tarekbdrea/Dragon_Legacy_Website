@@ -9,7 +9,7 @@ export default function CharacterList({ characters }) {
 
     const [index, setIndex] = useState(0);
 
-    // Display the first character
+    // Select the first character
     function first() {
         setIndex(0);
     }
@@ -32,6 +32,7 @@ export default function CharacterList({ characters }) {
         }
     }
 
+    // Display a message when no characters match
     if (characters.length === 0) {
         return <p>No characters found.</p>;
     }

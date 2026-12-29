@@ -4,14 +4,21 @@ import styles from './App.module.css';
 import { useState } from 'react';
 import startingCharacters from './data/characters';
 import CharacterList from './components/CharacterList';
-import { sortCharacters } from './utils/catalog';
+import { sortCharacters, filterCharacters } from './utils/catalog';
+import SearchInput from './components/SearchInput';
+import CategoryFilter from './components/CategoryFilter';
+import SortFilter from './components/SortFilter';
 
 // Display the main page and manage character data
 export default function App() {
 
     const [characters, setCharacters] = useState(startingCharacters);
+    const [search, setSearch] = useState("");
+    const [category, setCategory] = useState("all");
+    const [sort, setSort] = useState("nameAsc");
 
-    const sortedCharacters = sortCharacters(characters);
+    const filteredCharacters = filterCharacters(characters, search, category);
+    const sortedCharacters = sortCharacters(filteredCharacters, sort);
 
     return (
         <>
@@ -40,13 +47,34 @@ export default function App() {
 
                     <section className={styles.panel}>
                         <h2>Filters</h2>
+
+                        <SearchInput
+                            search={search}
+                            setSearch={setSearch}
+                        />
+
+                        <CategoryFilter
+                            category={category}
+                            setCategory={setCategory}
+                        />
+
+                        <SortFilter
+                            sort={sort}
+                            setSort={setSort}
+                        />
                     </section>
 
                     <section className={styles.panel}>
                         <h2>Characters</h2>
 
-                        <CharacterList characters={sortedCharacters} />
+                        <p>
+                            Showing {sortedCharacters.length} of {characters.length} characters
+                        </p>
 
+                        <CharacterList
+                            key={`${search}-${category}-${sort}`}
+                            characters={sortedCharacters}
+                        />
                     </section>
 
                     <section className={styles.panel}>

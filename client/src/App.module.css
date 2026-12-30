@@ -6,14 +6,14 @@
         linear-gradient(
             90deg,
             #102337 0%,
-            rgba(16, 35, 55, 0.98) 24%,
-            rgba(16, 35, 55, 0.65) 45%,
-            rgba(16, 35, 55, 0.15) 75%
+            rgba(16, 35, 55, 0.95) 30%,
+            rgba(16, 35, 55, 0.35) 60%,
+            rgba(16, 35, 55, 0.05) 100%
         ),
-        url("/art/rift.webp");
+        url("/crest.svg");
 
-    background-size: cover;
-    background-position: center;
+    background-size: 100% 100%, auto 90%;
+    background-position: center, 85% center;
     background-repeat: no-repeat;
 
     color: white;
@@ -26,7 +26,7 @@
     display: flex;
     align-items: center;
     gap: 35px;
-    min-height: 180px;
+    min-height: 220px;
 }
 
 /* Dragon Legacy logo */
@@ -49,7 +49,7 @@
     transform: scale(1.05);
 }
 
-/* Hero text */
+/* Hero information */
 .heroText {
     display: flex;
     flex-direction: column;
@@ -147,10 +147,13 @@
 
     .hero {
         padding: 30px 0;
+        background-size: 100% 100%, 30% auto;
+        background-position: center, 95% center;
     }
 
     .heroContent {
         gap: 20px;
+        min-height: 180px;
     }
 
     .heroLogo {
@@ -182,12 +185,14 @@
 
         background-image:
             linear-gradient(
-                rgba(16, 35, 55, 0.75),
-                rgba(16, 35, 55, 0.9)
+                rgba(16, 35, 55, 0.8),
+                rgba(16, 35, 55, 0.85)
             ),
-            url("/art/rift.webp");
+            url("/crest.svg");
 
+        background-size: 100% 100%, 90% auto;
         background-position: center;
+        background-repeat: no-repeat;
     }
 
     .heroContent {

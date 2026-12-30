@@ -17,8 +17,39 @@ export default function App() {
     const [category, setCategory] = useState("all");
     const [sort, setSort] = useState("nameAsc");
 
+    // Filter and sort characters
     const filteredCharacters = filterCharacters(characters, search, category);
     const sortedCharacters = sortCharacters(filteredCharacters, sort);
+
+    // Count favorite characters
+    const favoriteCount = characters.filter(character =>
+        character.favorite
+    ).length;
+
+    // Toggle the favorite status of a character
+    function toggleFavorite(id) {
+        const updatedCharacters = characters.map(character => {
+            if (character.id === id) {
+                return {
+                    ...character,
+                    favorite: !character.favorite
+                };
+            }
+
+            return character;
+        });
+
+        setCharacters(updatedCharacters);
+    }
+
+    // Delete a character by ID
+    function deleteCharacter(id) {
+        const updatedCharacters = characters.filter(character =>
+            character.id !== id
+        );
+
+        setCharacters(updatedCharacters);
+    }
 
     return (
         <>
@@ -39,6 +70,7 @@ export default function App() {
                         </p>
 
                         <p>Total characters: {characters.length}</p>
+                        <p>Favorites: {favoriteCount}</p>
 
                     </div>
                 </section>
@@ -72,8 +104,10 @@ export default function App() {
                         </p>
 
                         <CharacterList
-                            key={`${search}-${category}-${sort}`}
+                            key={`${search}-${category}-${sort}-${sortedCharacters.length}`}
                             characters={sortedCharacters}
+                            onToggle={toggleFavorite}
+                            onDelete={deleteCharacter}
                         />
                     </section>
 

@@ -18,3 +18,8 @@
     color: #536474;
     margin: 5px 0;
 }
+.favorite {
+    background-color: #fff8e7;
+    border: 2px solid #efc989;
+    box-shadow: 0 0 15px rgba(239, 201, 137, 0.6);
+}

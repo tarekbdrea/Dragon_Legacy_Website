@@ -1,0 +1,35 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+}
+
+.form label {
+    font-weight: bold;
+    color: #0d1b27;
+}
+
+.form input,
+.form select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.form input:focus,
+.form select:focus {
+    outline: 2px solid #efc989;
+}
+
+.form button {
+    margin-top: 10px;
+}
+.error {
+    color: #c62828;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+    text-align: left;
+}

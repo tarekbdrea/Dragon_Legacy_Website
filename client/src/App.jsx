@@ -8,6 +8,7 @@ import { sortCharacters, filterCharacters } from './utils/catalog';
 import SearchInput from './components/SearchInput';
 import CategoryFilter from './components/CategoryFilter';
 import SortFilter from './components/SortFilter';
+import AddCharacterForm from './components/AddCharacterForm';
 
 // Display the main page and manage character data
 export default function App() {
@@ -47,6 +48,13 @@ export default function App() {
         const updatedCharacters = characters.filter(character =>
             character.id !== id
         );
+
+        setCharacters(updatedCharacters);
+    }
+
+    // Add a new character to the archive
+    function addCharacter(newCharacter) {
+        const updatedCharacters = [...characters, newCharacter];
 
         setCharacters(updatedCharacters);
     }
@@ -113,6 +121,10 @@ export default function App() {
 
                     <section className={styles.panel}>
                         <h2>Add character</h2>
+
+                        <AddCharacterForm
+                            onAdd={addCharacter}
+                        />
                     </section>
 
                 </div>

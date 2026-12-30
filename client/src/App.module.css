@@ -1,97 +1,257 @@
+/* Main hero banner */
 .hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #102536;
-  color: white;
-  border-bottom: 3px solid #caab72;
-  padding: 48px 0 54px;
+    background-color: #102337;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            #102337 0%,
+            rgba(16, 35, 55, 0.98) 24%,
+            rgba(16, 35, 55, 0.65) 45%,
+            rgba(16, 35, 55, 0.15) 75%
+        ),
+        url("/art/rift.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    padding: 40px 0;
+    border-bottom: 3px solid #efc989;
 }
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  content: '';
-  inset: 0 0 0 auto;
-  width: max(63%, 730px);
-  background:
-    linear-gradient(90deg, #102536 0%, transparent 50%),
-    url(/art/rift.webp) center 69% / cover;
+
+/* Hero content layout */
+.heroContent {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    min-height: 180px;
 }
+
+/* Dragon Legacy logo */
+.heroLogo {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 5px 12px rgba(0, 0, 0, 0.55)
+    );
+
+    transition: transform 0.3s ease;
+}
+
+/* Logo hover effect */
+.heroLogo:hover {
+    transform: scale(1.05);
+}
+
+/* Hero text */
+.heroText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+/* Field guide text */
 .kicker {
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold);
-  display: flex;
-  align-items: center;
-  gap: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #efc989;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
 }
+
+/* Decorative gold line */
 .kicker::after {
-  content: '';
-  width: 64px;
-  height: 1px;
-  background: currentColor;
+    content: "";
+    display: block;
+    width: 55px;
+    height: 1px;
+    background-color: #efc989;
 }
-.hero h1 {
-  font-size: clamp(43px, 5vw, 70px);
-  letter-spacing: -0.035em;
-  margin: 10px 0 12px;
+
+/* Main title */
+.heroText h1 {
+    font-family: Georgia, serif;
+    font-size: 56px;
+    font-weight: normal;
+    line-height: 1.1;
+    color: white;
+
+    margin: 0 0 15px;
+
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
 }
-.hero p {
-  font-size: 16px;
-  line-height: 1.5;
-  color: #d2dfe7;
+
+/* Hero description and counters */
+.heroText p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #f1f1f1;
+    margin: 0;
 }
+
+/* Main catalog layout */
 .catalog {
-  padding: 28px 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding-top: 30px;
+    padding-bottom: 40px;
+
+    box-sizing: border-box;
+    min-width: 0;
 }
+
+/* Main content panels */
 .panel {
-  padding: 24px;
-  margin-bottom: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: white;
-}
-.panel h2 {
-  margin: 0;
-}
-@media (max-width: 970px) {
-  .hero::before {
+    background-color: #ffffff;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 14px;
+
+    padding: 25px;
+
     width: 100%;
-    background-position: 65% 69%;
-  }
-  .hero {
-    background: #102536;
-    padding: 39px 0;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #102536e8, #10253685 55%, transparent);
-    z-index: -1;
-  }
+    min-width: 0;
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
 }
+
+/* Panel titles */
+.panel h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+
+    color: #0d1b27;
+
+    margin: 0 0 15px;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+
+    .hero {
+        padding: 30px 0;
+    }
+
+    .heroContent {
+        gap: 20px;
+    }
+
+    .heroLogo {
+        width: 130px;
+    }
+
+    .heroText h1 {
+        font-size: 42px;
+    }
+
+    .heroText p {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .catalog {
+        gap: 20px;
+    }
+}
+
+/* Mobile layout */
 @media (max-width: 600px) {
-  .hero {
-    padding: 36px 0;
-  }
-  .hero::after {
-    background: linear-gradient(90deg, #102536c9, #10253660);
-  }
-  .hero h1 {
-    font-size: clamp(31px, 9.6vw, 43px);
-  }
-  .hero p {
-    font-size: 14px;
-    color: #fff;
-    max-width: 260px;
-  }
-  .catalog {
-    padding: 22px 0 36px;
-  }
-  .panel {
-    padding: 18px;
-  }
+
+    .hero {
+        padding: 30px 0;
+
+        background-image:
+            linear-gradient(
+                rgba(16, 35, 55, 0.75),
+                rgba(16, 35, 55, 0.9)
+            ),
+            url("/art/rift.webp");
+
+        background-position: center;
+    }
+
+    .heroContent {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .heroLogo {
+        width: 140px;
+    }
+
+    .heroText {
+        align-items: center;
+        width: 100%;
+    }
+
+    .heroText h1 {
+        font-size: 34px;
+        margin-bottom: 12px;
+    }
+
+    .heroText p {
+        font-size: 14px;
+    }
+
+    .kicker {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .catalog {
+        padding-top: 20px;
+        padding-bottom: 25px;
+        gap: 15px;
+    }
+
+    .panel {
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .panel h2 {
+        font-size: 24px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 375px) {
+
+    .heroLogo {
+        width: 120px;
+    }
+
+    .heroText h1 {
+        font-size: 30px;
+    }
+
+    .heroText p {
+        font-size: 13px;
+    }
+
+    .panel {
+        padding: 12px;
+    }
 }

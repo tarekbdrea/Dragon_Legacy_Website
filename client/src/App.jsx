@@ -25,7 +25,10 @@ export default function App() {
         category
     );
 
-    const sortedCharacters = sortCharacters(filteredCharacters, sort);
+    const sortedCharacters = sortCharacters(
+        filteredCharacters,
+        sort
+    );
 
     // Count favorite characters
     const favoriteCount = characters.filter(character =>
@@ -88,24 +91,43 @@ export default function App() {
 
             <main>
 
+                {/* Dragon Legacy hero banner */}
                 <section className={styles.hero}>
-                    <div className="container">
 
-                        <div className={styles.kicker}>
-                            Field guide
+                    <div className={`container ${styles.heroContent}`}>
+
+                        {/* Dragon Legacy logo */}
+                        <img
+                            src="/logo.svg"
+                            alt="Dragon Legacy"
+                            className={styles.heroLogo}
+                        />
+
+                        {/* Character archive information */}
+                        <div className={styles.heroText}>
+
+                            <div className={styles.kicker}>
+                                Field guide
+                            </div>
+
+                            <h1>Character Archive</h1>
+
+                            <p>
+                                Meet the riders, dragons and adversaries of the Rift.
+                            </p>
+
+                            <p>
+                                Total characters: {characters.length}
+                            </p>
+
+                            <p>
+                                Favorites: {favoriteCount}
+                            </p>
+
                         </div>
 
-                        <h1>Character Archive</h1>
-
-                        <p>
-                            Meet the riders, dragons and adversaries of the Rift.
-                        </p>
-
-                        <p>Total characters: {characters.length}</p>
-
-                        <p>Favorites: {favoriteCount}</p>
-
                     </div>
+
                 </section>
 
                 <div className={`container ${styles.catalog}`}>

@@ -1,25 +1,69 @@
+/* Character list container */
 .list {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 20px;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
 }
 
+/* Desktop layout */
 .grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
+    margin-top: 20px;
     width: 100%;
 }
 
+/* Normal character */
 .normal {
-    border: 3px solid transparent;
-    border-radius: 15px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    min-width: 0;
 }
 
+/* Selected character */
 .selected {
-    border: 3px solid #efc989;
-    border-radius: 15px;
+    border: 2px solid #efc989;
+    border-radius: 12px;
     box-shadow: 0 0 15px rgba(239, 201, 137, 0.6);
+    min-width: 0;
+}
+
+/* Keep cards inside the grid */
+.grid article {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive character images */
+.grid img {
+    max-width: 100%;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .list {
+        width: 100%;
+    }
+
+    .normal,
+    .selected {
+        box-sizing: border-box;
+        width: 100%;
+    }
 }

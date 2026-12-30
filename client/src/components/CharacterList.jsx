@@ -5,7 +5,12 @@ import CharacterNavigation from './CharacterNavigation';
 import styles from './CharacterList.module.css';
 
 // Display all characters and navigate between them
-export default function CharacterList({ characters , onToggle , onDelete}) {
+export default function CharacterList({
+    characters,
+    onToggle,
+    onDelete,
+    onEdit
+}) {
 
     const [index, setIndex] = useState(0);
 
@@ -56,19 +61,22 @@ export default function CharacterList({ characters , onToggle , onDelete}) {
                 {characters.map((character, i) => (
                     <div
                         key={character.id}
-                        className={i === index ? styles.selected : styles.normal}
+                        className={
+                            i === index
+                                ? styles.selected
+                                : styles.normal
+                        }
                     >
-                        <CharacterCard 
-                        character={character}
-                        onToggle={onToggle}
-                        onDelete = {onDelete}
+                        <CharacterCard
+                            character={character}
+                            onToggle={onToggle}
+                            onDelete={onDelete}
+                            onEdit={onEdit}
                         />
                     </div>
                 ))}
 
             </div>
-
-            
 
         </div>
     );

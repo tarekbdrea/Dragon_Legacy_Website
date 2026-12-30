@@ -1,35 +1,123 @@
+/* Main character form */
 .form {
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding: 20px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
+/* Form labels */
 .form label {
     font-weight: bold;
     color: #0d1b27;
+    text-align: left;
 }
 
+/* Input fields */
 .form input,
 .form select {
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 8px;
     font-size: 16px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    background-color: white;
+    color: #0d1b27;
 }
 
+/* Selected input field */
 .form input:focus,
 .form select:focus {
     outline: 2px solid #efc989;
 }
 
-.form button {
-    margin-top: 10px;
-}
-.error {
+/* Error messages */
+.form .error {
     color: #c62828;
     font-size: 14px;
     font-weight: bold;
     margin: 0;
     text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Form action buttons */
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.actions button {
+    padding: 10px 20px;
+}
+
+/* Editing form inside character cards */
+.editForm {
+    width: 100%;
+    padding: 5px;
+    gap: 8px;
+    box-sizing: border-box;
+    text-align: left;
+    min-width: 0;
+}
+
+/* Editing input fields */
+.editForm input,
+.editForm select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Editing labels */
+.editForm label {
+    font-size: 14px;
+}
+
+/* Editing error messages */
+.editForm .error {
+    font-size: 12px;
+}
+
+/* Editing buttons */
+.editForm .actions button {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .form {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .form input,
+    .form select {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .editForm {
+        padding: 5px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .actions button {
+        padding: 10px 15px;
+    }
 }

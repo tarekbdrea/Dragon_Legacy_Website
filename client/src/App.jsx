@@ -19,7 +19,12 @@ export default function App() {
     const [sort, setSort] = useState("nameAsc");
 
     // Filter and sort characters
-    const filteredCharacters = filterCharacters(characters, search, category);
+    const filteredCharacters = filterCharacters(
+        characters,
+        search,
+        category
+    );
+
     const sortedCharacters = sortCharacters(filteredCharacters, sort);
 
     // Count favorite characters
@@ -30,6 +35,7 @@ export default function App() {
     // Toggle the favorite status of a character
     function toggleFavorite(id) {
         const updatedCharacters = characters.map(character => {
+
             if (character.id === id) {
                 return {
                     ...character,
@@ -52,9 +58,26 @@ export default function App() {
         setCharacters(updatedCharacters);
     }
 
-    // Add a new character to the archive
+    // Add a new character
     function addCharacter(newCharacter) {
         const updatedCharacters = [...characters, newCharacter];
+
+        setCharacters(updatedCharacters);
+    }
+
+    // Edit an existing character
+    function editCharacter(updatedCharacter) {
+        const updatedCharacters = characters.map(character => {
+
+            if (character.id === updatedCharacter.id) {
+                return {
+                    ...character,
+                    ...updatedCharacter
+                };
+            }
+
+            return character;
+        });
 
         setCharacters(updatedCharacters);
     }
@@ -64,6 +87,7 @@ export default function App() {
             <Header />
 
             <main>
+
                 <section className={styles.hero}>
                     <div className="container">
 
@@ -78,6 +102,7 @@ export default function App() {
                         </p>
 
                         <p>Total characters: {characters.length}</p>
+
                         <p>Favorites: {favoriteCount}</p>
 
                     </div>
@@ -85,7 +110,9 @@ export default function App() {
 
                 <div className={`container ${styles.catalog}`}>
 
+                    {/* Search and filters */}
                     <section className={styles.panel}>
+
                         <h2>Filters</h2>
 
                         <SearchInput
@@ -102,9 +129,12 @@ export default function App() {
                             sort={sort}
                             setSort={setSort}
                         />
+
                     </section>
 
+                    {/* Character list */}
                     <section className={styles.panel}>
+
                         <h2>Characters</h2>
 
                         <p>
@@ -116,18 +146,24 @@ export default function App() {
                             characters={sortedCharacters}
                             onToggle={toggleFavorite}
                             onDelete={deleteCharacter}
+                            onEdit={editCharacter}
                         />
+
                     </section>
 
+                    {/* Add character form */}
                     <section className={styles.panel}>
+
                         <h2>Add character</h2>
 
                         <AddCharacterForm
                             onAdd={addCharacter}
                         />
+
                     </section>
 
                 </div>
+
             </main>
 
             <Footer />

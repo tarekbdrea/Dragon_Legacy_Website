@@ -2,21 +2,34 @@ import { useState } from 'react';
 import styles from './AddCharacterForm.module.css';
 import Button from './Button';
 
-// Add a new character to the archive
-export default function AddCharacterForm({ onAdd }) {
+// Add a new character or edit an existing character
+export default function AddCharacterForm({
+    onAdd,
+    character,
+    onEdit,
+    onCancel
+}) {
 
-    const [name, setName] = useState("");
-    const [power, setPower] = useState("");
-    const [category, setCategory] = useState("");
+    const [name, setName] = useState(character?.name ?? "");
+    const [power, setPower] = useState(character?.power ?? "");
+    const [category, setCategory] = useState(character?.category ?? "");
     const [errors, setErrors] = useState({});
+
+    const isEditing = Boolean(character);
+
+    const formId = isEditing
+        ? `edit-${character.id}`
+        : "add";
 
     // Validate character information
     function validateForm() {
+
         const newErrors = {};
 
         // Validate character name
         if (name.trim().length < 2) {
-            newErrors.name = "Name must contain at least 2 characters.";
+            newErrors.name =
+                "Name must contain at least 2 characters.";
         }
 
         // Validate character power
@@ -24,16 +37,18 @@ export default function AddCharacterForm({ onAdd }) {
 
         if (
             power === "" ||
-            Number.isNaN(powerNumber) ||
+            !Number.isFinite(powerNumber) ||
             powerNumber < 1 ||
             powerNumber > 100
         ) {
-            newErrors.power = "Power must be a number between 1 and 100.";
+            newErrors.power =
+                "Power must be a number between 1 and 100.";
         }
 
         // Validate character category
         if (!["Rider", "Dragon", "Adversary"].includes(category)) {
-            newErrors.category = "Please select a valid category.";
+            newErrors.category =
+                "Please select a valid category.";
         }
 
         return newErrors;
@@ -41,6 +56,7 @@ export default function AddCharacterForm({ onAdd }) {
 
     // Handle form submission
     function handleSubmit(e) {
+
         e.preventDefault();
 
         const validationErrors = validateForm();
@@ -51,40 +67,56 @@ export default function AddCharacterForm({ onAdd }) {
         if (Object.keys(validationErrors).length > 0) {
             return;
         }
-        // Create a new character
-const newCharacter = {
-    //generates a unique id
-    id: crypto.randomUUID(),
-    name: name.trim(),
-    power: Number(power),
-    category: category,
-    favorite: false
 
-    
-};
-// Add character to the list
-onAdd(newCharacter);
+        // Edit an existing character
+        if (isEditing) {
 
-// Reset form fields
-setName("");
-setPower("");
-setCategory("");
-setErrors({});
-       
+            const updatedCharacter = {
+                ...character,
+                name: name.trim(),
+                power: Number(power),
+                category: category
+            };
+
+            onEdit(updatedCharacter);
+
+        } else {
+
+            // Create a new character
+            const newCharacter = {
+                id: crypto.randomUUID(),
+                name: name.trim(),
+                power: Number(power),
+                category: category,
+                favorite: false
+            };
+
+            onAdd(newCharacter);
+
+            // Reset form fields
+            setName("");
+            setPower("");
+            setCategory("");
+            setErrors({});
+        }
     }
 
     return (
         <form
-            className={styles.form}
+            className={`${styles.form} ${
+                isEditing ? styles.editForm : ""
+            }`}
             onSubmit={handleSubmit}
             noValidate
         >
 
             {/* Character name */}
-            <label htmlFor="name">Character Name</label>
+            <label htmlFor={`${formId}-name`}>
+                Character Name
+            </label>
 
             <input
-                id="name"
+                id={`${formId}-name`}
                 type="text"
                 placeholder="Enter character name"
                 value={name}
@@ -93,14 +125,18 @@ setErrors({});
 
             {/* Name error */}
             {errors.name && (
-                <p className={styles.error}>{errors.name}</p>
+                <p className={styles.error}>
+                    {errors.name}
+                </p>
             )}
 
             {/* Character power */}
-            <label htmlFor="power">Character Power</label>
+            <label htmlFor={`${formId}-power`}>
+                Character Power
+            </label>
 
             <input
-                id="power"
+                id={`${formId}-power`}
                 type="number"
                 placeholder="Enter character power"
                 min="1"
@@ -111,32 +147,63 @@ setErrors({});
 
             {/* Power error */}
             {errors.power && (
-                <p className={styles.error}>{errors.power}</p>
+                <p className={styles.error}>
+                    {errors.power}
+                </p>
             )}
 
             {/* Character category */}
-            <label htmlFor="category">Character Category</label>
+            <label htmlFor={`${formId}-category`}>
+                Character Category
+            </label>
 
             <select
-                id="category"
+                id={`${formId}-category`}
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
             >
-                <option value="">Select a category</option>
-                <option value="Rider">Rider</option>
-                <option value="Dragon">Dragon</option>
-                <option value="Adversary">Adversary</option>
+                <option value="">
+                    Select a category
+                </option>
+
+                <option value="Rider">
+                    Rider
+                </option>
+
+                <option value="Dragon">
+                    Dragon
+                </option>
+
+                <option value="Adversary">
+                    Adversary
+                </option>
+
             </select>
 
             {/* Category error */}
             {errors.category && (
-                <p className={styles.error}>{errors.category}</p>
+                <p className={styles.error}>
+                    {errors.category}
+                </p>
             )}
 
-            {/* Add character button */}
-            <Button type="submit">
-                Add Character
-            </Button>
+            {/* Form action buttons */}
+            <div className={styles.actions}>
+
+                <Button type="submit">
+                    {isEditing ? "Save" : "Add Character"}
+                </Button>
+
+                {isEditing && (
+                    <Button
+                        type="button"
+                        onClick={onCancel}
+                    >
+                        Cancel
+                    </Button>
+                )}
+
+            </div>
 
         </form>
     );
